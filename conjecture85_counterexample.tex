@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{28,78,121}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  urlcolor=linkblue,
+  citecolor=linkblue,
+  pdftitle={A Counterexample to Written on the Wall II, Conjecture 85},
+  pdfsubject={Graph theory counterexample},
+  pdfkeywords={graph theory, induced tree, even distance, counterexample, WOWII}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tree}{tree}
+\DeclareMathOperator{\distEven}{distEven}
+
+\title{A Counterexample to\\Written on the Wall II, Conjecture 85}
+\author{}
+\date{July 23, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+Conjecture 85 of DeLaVi\~na's \emph{Written on the Wall II} proposes a lower
+bound on the maximum order of an induced tree in terms of the minimum number
+of vertices at even distance from a vertex.  We give a 16-vertex
+counterexample, namely the lexicographic product $C_4[K_4]$.  More generally,
+$C_4[K_q]$ is a counterexample for every $q\ge 4$.
+\end{abstract}
+
+\section{The conjecture}
+
+For a finite simple graph $G$, let $\tree(G)$ denote the largest number of
+vertices in an induced subgraph of $G$ that is a tree.  For $v\in V(G)$, set
+\[
+  \distEven_G(v)
+  :=\bigl|\{w\in V(G): \operatorname{dist}_G(v,w)\text{ is even}\}\bigr|.
+\]
+Distance $0$ is even; consequently, $v$ itself is included in
+$\distEven_G(v)$.
+
+The conjecture asserts that every finite simple connected graph $G$ satisfies
+\begin{equation}\label{eq:conjecture}
+  \tree(G)
+  \ge
+  \left\lceil
+    \sqrt{1+2\min_{v\in V(G)}\distEven_G(v)}
+  \right\rceil.
+\end{equation}
+The source labels this statement as Written on the Wall II, Conjecture 85.
+
+\section{Construction}
+
+Partition a set of 16 vertices into four sets
+\[
+  A_0,A_1,A_2,A_3,
+  \qquad |A_i|=4.
+\]
+Indices are read modulo $4$.  Define $G$ by requiring that:
+\begin{enumerate}[label=(\roman*),leftmargin=2.3em]
+  \item every $A_i$ induces a copy of $K_4$;
+  \item every vertex of $A_i$ is adjacent to every vertex of $A_{i+1}$;
+  \item no edge joins $A_0$ to $A_2$, and no edge joins $A_1$ to $A_3$.
+\end{enumerate}
+Equivalently,
+\[
+  G=C_4[K_4],
+\]
+the lexicographic product of a four-cycle with a four-clique.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[
+      cluster/.style={draw,rounded corners,minimum width=2.2cm,minimum height=0.9cm,
+        align=center,fill=black!3},
+      completejoin/.style={very thick}
+    ]
+    \node[cluster] (A0) at (0,2.2) {$A_0$\\$K_4$};
+    \node[cluster] (A1) at (3.2,0) {$A_1$\\$K_4$};
+    \node[cluster] (A2) at (0,-2.2) {$A_2$\\$K_4$};
+    \node[cluster] (A3) at (-3.2,0) {$A_3$\\$K_4$};
+    \draw[completejoin] (A0)--(A1);
+    \draw[completejoin] (A1)--(A2);
+    \draw[completejoin] (A2)--(A3);
+    \draw[completejoin] (A3)--(A0);
+    \node[align=center] at (0,0) {each drawn edge\\means a complete join};
+  \end{tikzpicture}
+  \caption{The four-cluster description of $C_4[K_4]$.  Opposite clusters have no edges between them.}
+  \label{fig:construction}
+\end{figure}
+
+The graph is connected.  It has
+\[
+  4\binom{4}{2}+4\cdot 4^2=24+64=88
+\]
+edges, and every vertex has degree $3+4+4=11$.
+
+\section{Verification}
+
+\begin{lemma}\label{lem:distance}
+For every vertex $v\in V(G)$,
+\[
+  \distEven_G(v)=5.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $v\in A_i$.  The other three vertices of $A_i$ are adjacent to $v$.
+Every vertex in $A_{i-1}\cup A_{i+1}$ is also adjacent to $v$.  The four
+vertices in the opposite cluster $A_{i+2}$ are not adjacent to $v$, but each
+is joined to $v$ by a path of length two through either neighboring cluster.
+Thus the vertices at even distance from $v$ are exactly
+\[
+  \{v\}\cup A_{i+2}.
+\]
+Their number is $1+4=5$.
+\end{proof}
+
+\begin{lemma}\label{lem:tree}
+The largest induced tree in $G$ has three vertices; that is,
+\[
+  \tree(G)=3.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose one vertex from each of three consecutive clusters, say
+$a_i\in A_i$, $a_{i+1}\in A_{i+1}$, and $a_{i+2}\in A_{i+2}$.  The first
+and second vertices are adjacent, as are the second and third, while the
+first and third lie in opposite clusters and are nonadjacent.  They therefore
+induce a path $P_3$, proving $\tree(G)\ge 3$.
+
+It remains to exclude an induced tree on at least four vertices.  We first
+show that an induced tree $T$ with $|V(T)|\ge3$ contains at most one vertex
+from each cluster.  Suppose instead that $x,y\in A_i\cap V(T)$ are distinct.
+Since $A_i$ is a clique, $xy$ is an edge.  Any vertex from either neighboring
+cluster $A_{i-1}$ or $A_{i+1}$ is adjacent to both $x$ and $y$, so its
+presence in $T$ creates a triangle.  A vertex in the opposite cluster
+$A_{i+2}$ is adjacent to neither $x$ nor $y$; connecting it to the pair in a
+connected induced subgraph requires a vertex from a neighboring cluster,
+which again forms a triangle with $x$ and $y$.  Hence no connected induced
+acyclic subgraph of order at least three can contain two vertices from one
+cluster.
+
+Consequently, an induced tree on four vertices would have exactly one vertex
+from each of $A_0,A_1,A_2,A_3$.  Those four vertices induce a four-cycle,
+not a tree.  Therefore $\tree(G)\le3$, and equality follows.
+\end{proof}
+
+\begin{theorem}
+The graph $G=C_4[K_4]$ is a counterexample to Conjecture 85.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:distance},
+\[
+  \min_{v\in V(G)}\distEven_G(v)=5.
+\]
+The right-hand side proposed in \eqref{eq:conjecture} is therefore
+\[
+  \left\lceil\sqrt{1+2\cdot5}\right\rceil
+  =\left\lceil\sqrt{11}\right\rceil
+  =4.
+\]
+Lemma~\ref{lem:tree} gives $\tree(G)=3$.  Hence
+\[
+  \tree(G)=3<4=
+  \left\lceil
+    \sqrt{1+2\min_v\distEven_G(v)}
+  \right\rceil,
+\]
+which contradicts the conjectured inequality.
+\end{proof}
+
+\section{An infinite family}
+
+The preceding construction is not isolated.
+
+\begin{proposition}
+For every integer $q\ge4$, the graph
+\[
+  G_q=C_4[K_q]
+\]
+is a counterexample to Conjecture 85.
+\end{proposition}
+
+\begin{proof}
+The same cluster argument gives
+\[
+  \tree(G_q)=3.
+\]
+For $v$ in one cluster, the even-distance vertices are $v$ together with the
+$q$ vertices in the opposite cluster, so
+\[
+  \min_v\distEven_{G_q}(v)=q+1.
+\]
+The conjectured lower bound becomes
+\[
+  \left\lceil\sqrt{1+2(q+1)}\right\rceil
+  =\left\lceil\sqrt{2q+3}\right\rceil.
+\]
+For $q\ge4$, this quantity is at least $4$, whereas $\tree(G_q)=3$.
+\end{proof}
+
+\section{Computational verification}
+
+The accompanying script
+\texttt{wowii\_conjecture85\_counterexample.py} constructs the graph, computes
+all values of $\distEven_G(v)$ by breadth-first search, and exhaustively tests
+all vertex subsets.  Its verified output is
+\[
+  (|V(G)|,|E(G)|,\min_v\distEven_G(v),\tree(G),\text{proposed bound})
+  =(16,88,5,3,4).
+\]
+
+\section*{Source and convention}
+
+\small
+The original collection is available at
+\url{http://cms.dt.uh.edu/faculty/delavinae/research/wowII/all.html#conj85}.
+A machine-oriented transcription appears in the Formal Conjectures project at
+\url{https://github.com/google-deepmind/formal-conjectures/pull/3796}.
+The disproof uses the convention stated there: distance $0$ is even, so a
+vertex counts itself in $\distEven_G(v)$.  If the vertex itself is excluded
+instead, $C_4[K_5]$ still gives a strict violation, with largest induced-tree
+size $3$ and proposed lower bound $4$.
+\normalsize
+
+\end{document}
