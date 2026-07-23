@@ -36,8 +36,7 @@ while the proposed lower bound is
 
 $$
 \left\lceil\sqrt{1+2\cdot5}\right\rceil
-=
-\left\lceil\sqrt{11}\right\rceil
+=\left\lceil\sqrt{11}\right\rceil
 =4.
 $$
 
@@ -136,8 +135,7 @@ but
 
 $$
 \left\lceil\sqrt{1+2(q+1)}\right\rceil
-=
-\left\lceil\sqrt{2q+3}\right\rceil
+=\left\lceil\sqrt{2q+3}\right\rceil
 \ge4.
 $$
 
