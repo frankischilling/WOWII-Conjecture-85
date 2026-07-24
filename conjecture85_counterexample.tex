@@ -1,27 +1,40 @@
 \documentclass[11pt]{article}
 
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{xurl}
 \usepackage{hyperref}
 
-\definecolor{linkblue}{RGB}{28,78,121}
+\definecolor{linkblue}{RGB}{31,78,121}
+\definecolor{resultgreen}{RGB}{32,112,72}
 \hypersetup{
   colorlinks=true,
   linkcolor=linkblue,
   urlcolor=linkblue,
   citecolor=linkblue,
-  pdftitle={A Counterexample to Written on the Wall II, Conjecture 85},
-  pdfsubject={Graph theory counterexample},
+  pdftitle={A 16-Vertex Counterexample to WOWII Conjecture 85},
+  pdfauthor={Prepared for reproducible verification},
+  pdfsubject={Graph-theoretic counterexample with exhaustive verification},
   pdfkeywords={graph theory, induced tree, even distance, counterexample, WOWII}
 }
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{WOWII Conjecture 85}
+\rhead{16-vertex counterexample}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0pt}
+\emergencystretch=2em
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -34,13 +47,12 @@
 \DeclareMathOperator{\tree}{tree}
 \DeclareMathOperator{\distEven}{distEven}
 
-\title{A Counterexample to\\Written on the Wall II, Conjecture 85}
-\author{}
+\title{\textbf{A 16-Vertex Counterexample\\to WOWII Conjecture 85}}
+\author{A reproducible counterexample note}
 \date{July 23, 2026}
 
 \begin{document}
 \maketitle
-\vspace{-1.5em}
 
 \begin{abstract}
 Conjecture 85 of DeLaVi\~na's \emph{Written on the Wall II} proposes a lower
@@ -146,6 +158,7 @@ The largest induced tree in $G$ has three vertices; that is,
 \end{lemma}
 
 \begin{proof}
+\enlargethispage{2\baselineskip}
 Choose one vertex from each of three consecutive clusters, say
 $a_i\in A_i$, $a_{i+1}\in A_{i+1}$, and $a_{i+2}\in A_{i+2}$.  The first
 and second vertices are adjacent, as are the second and third, while the
@@ -164,6 +177,7 @@ which again forms a triangle with $x$ and $y$.  Hence no connected induced
 acyclic subgraph of order at least three can contain two vertices from one
 cluster.
 
+\thispagestyle{fancy}
 Consequently, an induced tree on four vertices would have exactly one vertex
 from each of $A_0,A_1,A_2,A_3$.  Those four vertices induce a four-cycle,
 not a tree.  Therefore $\tree(G)\le3$, and equality follows.
@@ -193,6 +207,14 @@ Lemma~\ref{lem:tree} gives $\tree(G)=3$.  Hence
 \]
 which contradicts the conjectured inequality.
 \end{proof}
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\color{resultgreen}
+\fbox{\color{black}\parbox{0.82\linewidth}{\centering
+\textbf{Conclusion.} The graph above is a connected 16-vertex counterexample
+to the stated form of WOWII Conjecture 85.}}
+\end{center}
 
 \section{An infinite family}
 
@@ -226,8 +248,11 @@ For $q\ge4$, this quantity is at least $4$, whereas $\tree(G_q)=3$.
 
 \section{Computational verification}
 
-The accompanying script
-\texttt{wowii\_conjecture85\_counterexample.py} constructs the graph, computes
+The accompanying standard-library Python script
+\begin{center}
+\texttt{WOWII-Conjecture-85/wowii\_conjecture85\_counterexample.py}
+\end{center}
+constructs the graph, computes
 all values of $\distEven_G(v)$ by breadth-first search, and exhaustively tests
 all vertex subsets.  Its verified output is
 \[
@@ -235,9 +260,8 @@ all vertex subsets.  Its verified output is
   =(16,88,5,3,4).
 \]
 
-\section*{Source and convention}
+\section{Sources, scope, and attribution}
 
-\small
 The original collection is available at
 \url{http://cms.dt.uh.edu/faculty/delavinae/research/wowII/all.html#conj85}.
 A machine-oriented transcription appears in the Formal Conjectures project at
@@ -246,6 +270,5 @@ The disproof uses the convention stated there: distance $0$ is even, so a
 vertex counts itself in $\distEven_G(v)$.  If the vertex itself is excluded
 instead, $C_4[K_5]$ still gives a strict violation, with largest induced-tree
 size $3$ and proposed lower bound $4$.
-\normalsize
 
 \end{document}
